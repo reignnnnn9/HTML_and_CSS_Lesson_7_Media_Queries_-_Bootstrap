@@ -1,0 +1,99 @@
+/* Desktop First - Avoid */
+/* .container {
+    width: 1200px;
+    margin: 0 auto;
+} */
+
+/* Squeeze down */
+/* @media (max-width: 768px) {
+    .container {
+        width: 100%;
+        padding: 15px;
+    }
+} */
+
+/* Mobile First - Preferred */
+/* .container {
+    width: 100%;
+    padding: 15px;
+}
+
+@media (min-width: 768px) {
+    .container {
+        width: 750px;
+        margin: 0 auto;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        width: 1170px;
+    }
+} */
+
+.site-header {
+    background: grey;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav ul {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+}
+
+.nav ul li {
+    list-style: none;
+}
+
+.nav-item a {
+    border-bottom: 1px solid #eee;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+@media (min-width: 768px) {
+    .nav ul {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    .nav-item a {
+        border-bottom: none;
+        padding: 0 1rem;
+    }
+}
+
+/* Fixed Units/Hard Coded Value - AVOID for responsive design */
+.bad-example {
+    width: 800px;    /*always 800px */
+    font-size: 16px; /*always 16px */
+}
+
+/* Responsive Units - Preferred */
+.good-example {
+    width: 100%; /* relative to parent */
+    max-width: 800px; /* constraint */
+    font-size: 1rem;  /* relative to root font */
+    padding: 5vw;     /* relative to viewpoint height*/
+}
+
+/* Viewport Units */
+.hero {
+    height: 100vh;    /* full viewport height */
+    width: 50vh;      /* half viewport width*/
+    font-size: 4vmin; /* responsive to smaller dimension*/
+}
+
+/* Modern CSS Function */
+.responsive-text {
+    font-size: clamp(1rem, 4vw, 2.5rem); /* min, preferred, max */
+}
+
+.img {
+    max-width: 100%;
+    height: auto;
+}
